@@ -6,6 +6,7 @@ import { TemperatureChart } from "@/components/charts/TemperatureChart";
 import { HumidityChart } from "@/components/charts/HumidityChart";
 import { ConnectionModal } from "@/components/ConnectionModal";
 import { NotificationToast } from "@/components/NotificationToast";
+import { TasksSection } from "@/components/TasksSection";
 import { Switch } from "@/components/ui/switch";
 import {
   Activity,
@@ -804,6 +805,10 @@ export default function Dashboard() {
               <p className="mt-2 text-xs text-[#9ca3af]">
                 {humSeverity === "alert" ? t("alert") : humSeverity === "warn" ? t("warning") : t("normal")}
               </p>
+            </div>
+
+            <div className="md:col-span-2 lg:col-span-1">
+              <TasksSection />
             </div>
 
             <div className="saas-card rounded-2xl p-4">

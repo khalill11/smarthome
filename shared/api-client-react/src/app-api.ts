@@ -166,3 +166,53 @@ export async function getHistory(params: { deviceId: number | string; range: "da
   });
 }
 
+export type Task = {
+  id: number;
+  userId: number;
+  title: string;
+  description: string | null;
+  status: "pending" | "completed";
+  priority: "low" | "medium" | "high";
+  dueDate: string | null;
+  createdAt: string;
+  updatedAt: string;
+};
+
+export async function listTasks() {
+  return customFetch<{ tasks: Task[] }>("/api/tasks", {
+    method: "GET",
+    responseType: "json",
+  });
+}
+
+export async function createTask(body: {
+  title: string;
+  description?: string;
+  priority?: "low" | "medium" | "high";
+  dueDate?: string;
+}) {
+  return customFetch<{ task: Task }>("/api/tasks", {
+    method: "POST",
+    body: JSON.stringify(body),
+    responseType: "json",
+  });
+}
+
+export async function updateTask(
+  taskId: number,
+  body: Partial<Pick<Task, "title" | "description" | "status" | "priority" | "dueDate">>,
+) {
+  return customFetch<{ task: Task }>(`/api/tasks/${taskId}`, {
+    method: "PATCH",
+    body: JSON.stringify(body),
+    responseType: "json",
+  });
+}
+
+export async function deleteTask(taskId: number) {
+  return customFetch<{ success: boolean }>(`/api/tasks/${taskId}`, {
+    method: "DELETE",
+    responseType: "json",
+  });
+}
+

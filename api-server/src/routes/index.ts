@@ -8,6 +8,7 @@ import dataRouter from "./data";
 import settingsRouter from "./settings";
 import notificationsRouter from "./notifications";
 import rulesRouter from "./rules";
+import tasksRouter from "./tasks";
 
 const router: IRouter = Router();
 
@@ -23,5 +24,6 @@ router.use(dataRouter);
 router.use(settingsRouter);
 router.use(notificationsRouter);
 router.use(rulesRouter);
+router.use(tasksRouter);
 
 export default router;

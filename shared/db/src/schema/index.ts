@@ -3,3 +3,4 @@ export * from "./devices";
 export * from "./userSettings";
 export * from "./rules";
 export * from "./notificationEvents";
+export * from "./tasks";
